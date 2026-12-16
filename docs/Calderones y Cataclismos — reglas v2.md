@@ -48,9 +48,9 @@ En la app, cada turno tiene un límite configurable de 90 a 120 segundos. Si se 
 
 ## Combate
 
-Los jugadores tiran dos D6 de distinto color: el dado de daño define cuánto pegan, y el dado de suerte solo decide si fallan (1) o hacen crítico (6). Los enemigos no tiran y pegan siempre lo mismo. Así el peligro de cada enemigo se puede calcular, y la suerte queda del lado de los jugadores, con fallos y críticos. *Esto es una propuesta nueva: la versión impresa no definía si los enemigos tiraban.*
+Jugadores y enemigos atacan igual: tiran dos D6 de distinto color. El dado de daño define cuánto pegan, y el dado de suerte solo decide si fallan (1) o hacen crítico (6). Que los enemigos también tiren hace que sus estadísticas se parezcan a las de un personaje y que sus golpes tengan sorpresa. *Esto es una propuesta nueva: la versión impresa no definía si los enemigos tiraban.*
 
-**Ataque de un jugador**
+**Ataque (de un jugador o de un enemigo)**
 
 - **DMG** = dado de daño + ATK + bonus de habilidades y objetos.
 - **Daño aplicado** = DMG − ARM del objetivo, **mínimo 1**. Un golpe que acierta siempre hace algo.
@@ -58,13 +58,17 @@ Los jugadores tiran dos D6 de distinto color: el dado de daño define cuánto pe
 - **Crítico:** si el dado de suerte sale 6, el ataque ignora la armadura del objetivo.
 - En las divisiones se redondea siempre para abajo.
 
-**Ataque de un enemigo**
+**Ataques de los enemigos**
 
-- **Daño** = ATK del enemigo − ARM del objetivo, mínimo 1. No hay dado.
+- **Daño:** como el de un jugador, con dado de daño + ATK del enemigo y dado de suerte. Los enemigos no tienen bonus de habilidades ni objetos.
 - **Los enemigos atacan primero.** Al comienzo del turno de cada jugador que esté en su habitación, cada enemigo ataca una vez, antes de que ese jugador actúe.
-- **Objetivo:** al azar entre los jugadores de la habitación, con más chances para quien tiene más ATK. La probabilidad de cada uno es su ATK total (personaje, objetos y bonus activos) dividido por la suma de los ATK de todos. Con un Bardo (ATK 2) y un Bárbaro (ATK 5), el Bárbaro recibe el golpe 5 de cada 7 veces y el Bardo 2 de cada 7. Nadie está a salvo, pero el que más pega es el que más recibe.
+- **Objetivo:** al azar entre los jugadores de la habitación, con más chances para quien tiene más ATK. La probabilidad de cada uno es su ATK total (personaje, objetos y bonus activos) dividido por la suma de los ATK de todos. Con un Bardo (ATK 4) y un Bárbaro (ATK 8), el Bárbaro recibe el golpe 8 de cada 12 veces y el Bardo 4 de cada 12. Nadie está a salvo, pero el que más pega es el que más recibe.
 
-Así el ATK pesa más que el dado, y un golpe enorme ya no depende de sacar dos 6. Con estos números, un personaje de ATK 3 solo contra un enemigo común de nivel 1 (17 HP, ARM 2, ATK 5) hace unos 4 de daño por turno, contando fallos y críticos. Lo mata en 4 o 5 turnos y pierde unos 13 HP. Contra uno de nivel 2 (22 HP, ARM 3, ATK 7) haría unos 3,4 por turno, tardaría 6 o 7 turnos y recibiría unos 32 de daño: muere antes. El nivel 1 se puede pelear solo pagando caro; desde el nivel 2 hacen falta aliados. Son promedios estimados; conviene confirmarlos con un simulador.
+El ATK va de 2 a 9, así que pesa más que el dado: la diferencia entre personajes es mayor que la que puede dar una tirada. La dificultad está pensada así (porcentajes medidos con el simulador, peleando sin objetos):
+
+- **Nivel 1:** un personaje solo le gana a un enemigo común entre el 40% y el 70% de las veces según su rol, y a un Boss entre el 7% y el 25%.
+- **Nivel 2:** casi imposible solo (alrededor de 7% contra comunes, 1% contra bosses). Entre 3 jugadores se gana la mayoría de las peleas.
+- **Nivel 3:** imposible solo. Entre 3 jugadores, cerca de la mitad de las peleas contra comunes y una de cada tres o cuatro contra bosses.
 
 **Orden de un combate**
 
@@ -120,23 +124,27 @@ Cada 10 puntos de caos, el nivel de la mazmorra sube 1, igual que al matar un Bo
 
 El desbalance es intencional: hay personajes claramente fuertes y otros claramente débiles, para que la mesa se una contra el que va ganando. Lo que hay que evitar es que uno fuerte gane solo sin que nadie lo pueda frenar, como pasaba con el Bárbaro.
 
-| Personaje | HP | ARM | ATK | Habilidad | Tipo |
-| --- | --- | --- | --- | --- | --- |
-| Alquimista | 24 | 2 | 3 | Si toma una o más pociones o manzanas, +1 ARM hasta el final del próximo combate en el que participe | Pasiva |
-| Bárbaro | 19 | 2 | **5** | Si su vida actual es menor a 10, +2 ATK | Pasiva |
-| Bardo | 23 | 2 | 2 | +50% de oro por cada enemigo que muere en su habitación. **E**n su turno puede darle oro a cualquier jugador de su habitación sin gastar acción | Pasiva |
-| Clérigo | 25 | 3 | 2 | Al comenzar un combate en su habitación, esté o no involucrado, elige cualquier número de jugadores: reciben +1 ARM hasta el final de ese combate | Activa |
-| Druida | 24 | 2 | 3 | Después de tirar, puede pagar 2 HP por cada +1 de DMG, tantas veces como quiera | Activa |
-| Hechicera | 26 | 1 | 4 | Cada ataque suyo con más de 8 de DMG le quita 2 HP | Pasiva |
-| Invocador | 24 | 2 | 4 | Tira dos dados de daño y elige cuál usa (el de suerte va aparte) | Pasiva |
-| Mago | 21 | 1 | 5 | Puede repartir su DMG entre cualquier cantidad de objetivos | Activa |
-| Nigromante | 24 | 1 | 4 | Cuando un enemigo muere en su habitación, +2 a su HP máximo y +2 a su vida actual | Pasiva |
-| Paladín | 20 | 4 | 2 | Contra enemigos (no jugadores), su dado de daño se duplica | Pasiva |
-| Warlock | 24 | 2 | 3 | +3 ATK cuando ataca a otros jugadores | Pasiva |
+Hay cuatro roles. Los **DPS** pegan mucho y aguantan poco. Los **balanceados** se las arreglan solos. Los **tanques** tienen mucha vida o armadura y poco ataque: sus peleas duran más y sirven para recibir golpes. Los **support** son débiles solos y sobreviven con alianzas.
+
+*Las habilidades se están rediseñando: las de esta tabla son las anteriores y van a cambiar.*
+
+| Personaje | Rol | HP | ARM | ATK | Habilidad | Tipo |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bárbaro | DPS | 26 | 1 | 8 | Si su vida actual es menor a 10, +2 ATK | Pasiva |
+| Mago | DPS | 25 | 0 | 9 | Puede repartir su DMG entre cualquier cantidad de objetivos | Activa |
+| Hechicera | DPS | 28 | 0 | 8 | Cada ataque suyo con más de 8 de DMG le quita 2 HP | Pasiva |
+| Invocador | Balanceado | 32 | 2 | 6 | Tira dos dados de daño y elige cuál usa (el de suerte va aparte) | Pasiva |
+| Nigromante | Balanceado | 35 | 1 | 6 | Cuando un enemigo muere en su habitación, +2 a su HP máximo y +2 a su vida actual | Pasiva |
+| Warlock | Balanceado | 36 | 2 | 5 | +3 ATK cuando ataca a otros jugadores | Pasiva |
+| Druida | Tanque | 45 | 2 | 3 | Después de tirar, puede pagar 2 HP por cada +1 de DMG, tantas veces como quiera | Activa |
+| Paladín | Tanque | 33 | 6 | 2 | Contra enemigos (no jugadores), su dado de daño se duplica | Pasiva |
+| Clérigo | Support | 44 | 2 | 2 | Al comenzar un combate en su habitación, esté o no involucrado, elige cualquier número de jugadores: reciben +1 ARM hasta el final de ese combate | Activa |
+| Bardo | Support | 34 | 1 | 4 | +50% de oro por cada enemigo que muere en su habitación. **E**n su turno puede darle oro a cualquier jugador de su habitación sin gastar acción | Pasiva |
+| Alquimista | Support | 36 | 2 | 3 | Si toma una o más pociones o manzanas, +1 ARM hasta el final del próximo combate en el que participe | Pasiva |
 
 Cambios de balance de esta versión:
 
-- **Bárbaro, ATK 6 → 5.** Sigue siendo el que más pega, pero con un objeto de daño ya no limpia la mesa. Además, como los enemigos atacan siempre al de más ATK, el Bárbaro absorbe todos los golpes: es un aliado útil y caro de sostener.
+- **Estadísticas reescaladas** (HP de 25 a 45, ATK de 2 a 9) para que el ATK pese más que el dado y la armadura no anule los golpes. Cada rol tiene un objetivo de victorias peleando solo contra nivel 1: DPS 60% contra comunes y 10% contra bosses, balanceados 70% y 25%, tanques 60% y 20–25%, support 40% y 10%.
 - **Druida, 4 HP por +1 → 2 HP por +1.** Pagar 4 de vida por 1 de daño casi nunca convenía. Ahora puede rematar enemigos en el momento justo, que es lo que su habilidad buscaba.
 - **Bardo, +50% de oro por enemigo** (la carta impresa decía +2 por jugador). Poder regalar oro sin gastar acción lo vuelve el personaje de los sobornos: débil en combate, pero fuerte comprando alianzas.
 
@@ -146,17 +154,17 @@ Hay 6 enemigos comunes y 3 bosses, cada uno con estadísticas para los tres nive
 
 | Enemigo | Nivel 1 (HP / ARM / ATK) | Nivel 2 | Nivel 3 |
 | --- | --- | --- | --- |
-| Común 1 | 17 / 2 / 5 | 22 / 3 / 7 | 33 / 4 / 9 |
-| Común 2 | 11 / 2 / 6 | 14 / 3 / 7 | 21 / 4 / 8 |
-| Común 3 | 13 / 3 / 4 | 17 / 4 / 4 | 25 / 5 / 5 |
-| Común 4 | 16 / 1 / 6 | 21 / 2 / 7 | 31 / 3 / 8 |
-| Común 5 | 19 / 0 / 5 | 25 / 2 / 6 | 37 / 3 / 7 |
-| Común 6 | 12 / 2 / 5 | 16 / 3 / 6 | 23 / 4 / 7 |
-| Boss 1 | 23 / 3 / 5 | 30 / 4 / 6 | 44 / 5 / 9 |
-| Boss 2 | 19 / 3 / 6 | 28 / 3 / 8 | 35 / 4 / 10 |
-| Boss 3 | 5 / 4 / 8 | 12 / 5 / 10 | 18 / 6 / 14 |
+| Común 1 | 32 / 2 / 6 | 48 / 3 / 8 | 54 / 3 / 10 |
+| Común 2 | 21 / 2 / 8 | 32 / 3 / 10 | 40 / 3 / 12 |
+| Común 3 | 23 / 4 / 4 | 35 / 5 / 6 | 44 / 5 / 8 |
+| Común 4 | 21 / 1 / 7 | 32 / 2 / 9 | 40 / 2 / 11 |
+| Común 5 | 34 / 0 / 5 | 51 / 1 / 7 | 65 / 1 / 9 |
+| Común 6 | 16 / 3 / 4 | 24 / 4 / 6 | 30 / 4 / 8 |
+| Boss 1 | 40 / 1 / 6 | 56 / 1 / 8 | 68 / 2 / 9 |
+| Boss 2 | 30 / 0 / 8 | 42 / 0 / 10 | 51 / 1 / 11 |
+| Boss 3 | 24 / 3 / 11 | 30 / 4 / 13 | 38 / 4 / 13 |
 
-El Boss 3 es un cañón de vidrio: poca vida, mucho daño. En nivel 3 le saca 12 por golpe a un personaje de ARM 2, así que matarlo rápido entre varios es la única forma segura.
+El Boss 3 es un cañón de vidrio: poca vida, mucho daño. En nivel 3, cuando acierta, le saca entre 12 y 19 a un personaje de ARM 2, así que matarlo rápido entre varios es la única forma segura.
 
 ## Objetos
 
@@ -239,7 +247,7 @@ La columna Origen distingue lo que ya se jugó de lo que todavía hay que probar
 | --- | --- | --- | --- |
 | Dados | D20 y D6, sin definir | Dado de daño y dado de suerte (dos D6). El D20 se elimina | Partidas de prueba |
 | Fallo y crítico | No existían | Dado de suerte: 1 falla, 6 ignora la armadura | Propuesta |
-| Daño de enemigos | Sin definir si tiran | Daño fijo: ATK − ARM | Propuesta |
+| Daño de enemigos | Sin definir si tiran | Tiran como los jugadores: dado de daño + ATK y dado de suerte | Decidido |
 | Daño mínimo | 0 si no pasa la armadura | 1 si el golpe acierta | Propuesta |
 | Orden en combate con enemigos | Primero el jugador | Primero los enemigos, al azar con más chances para el de más ATK | Partidas de prueba |
 | Movimiento | 3 habitaciones (5 con Botas) | 2 habitaciones (4 con Botas) | Partidas de prueba |
@@ -250,7 +258,7 @@ La columna Origen distingue lo que ya se jugó de lo que todavía hay que probar
 | Botín al morir | Sin definir | Un objeto al azar de la pila; el resto vuelve a la pila | Decidido |
 | Trofeo del último duelo | 5 de oro por turno | 3 de oro por turno | Decidido |
 | Bardo | +2 de oro por jugador | +50% de oro por enemigo, y soborno sin acción | Partidas de prueba + decidido |
-| Bárbaro | ATK 6 | ATK 5 | Decidido |
+| Estadísticas de personajes y enemigos | Escala chica (HP 19–26, ATK 2–6) | Reescaladas por rol (HP 25–45, ATK 2–9) y por nivel | Simulador |
 | Druida | 4 HP por +1 de DMG | 2 HP por +1 de DMG | Propuesta |
 | Nigromante | "+2 a su total de vidas" | +2 HP máximo y +2 de vida actual | Aclaración |
 | Lista de componentes | 4 "Pociones de restauración" | 4 Pociones de transformación | Corrección |

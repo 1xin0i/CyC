@@ -1,0 +1,9 @@
+{
+  // El simulador es una herramienta de consola: puede usar Node (console, process).
+  // El motor (src/) sigue sin acceso a Node gracias a su propio tsconfig.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["."]
+}

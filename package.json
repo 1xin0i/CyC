@@ -1,4 +1,14 @@
 {
+  "name": "calderones-y-cataclismos",
+  "private": true,
+  "workspaces": [
+    "engine"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "simular": "npm run simular -w @cyc/engine --"
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0"
   }
